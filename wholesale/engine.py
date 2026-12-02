@@ -38,6 +38,10 @@ def screen(lead, buyers=(), today=None):
         blockers.append('retail inventory channel; wholesale acquisition edge unverified')
     if lead.get('seller_channel') == 'county_record_signal':
         blockers.append('county record is a research signal; direct seller channel and assignable interest unverified')
+    if lead.get('seller_channel') == 'probate_record_signal':
+        blockers.append('probate record is a research signal; letters issued, personal representative authority and decedent ownership of parcel unverified')
+        if 'court_order_of_sale_likely_required' in lead.get('probate_record', {}).get('review_flags', []):
+            blockers.append('dependent administration; court order of sale likely required')
     if not sourced(lead.get('source'), today):
         blockers.append('missing or stale listing source')
     zip_code, property_type = lead.get('zip'), lead.get('property_type')
