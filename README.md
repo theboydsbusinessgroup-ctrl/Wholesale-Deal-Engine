@@ -74,4 +74,6 @@ Outputs a JSON review queue and appends input snapshots, SHA-256 hashes and deci
 
 See `docs/MVP.md` for input requirements, limitations, and next steps. `reports/houston-dry-run.json` records the actual first public lead run, with unknowns preserved. No qualified opportunity or income is claimed.
 
+See `docs/PROBATE.md` for the probate lane: `python -m wholesale.probate --from YYYY-MM-DD --to YYYY-MM-DD` pulls decedent-estate filings from the Harris County Clerk, drops living-person matters, and matches decedents to HCAD parcels by exact tax-roll name. Every probate lead is blocked until letters, authority, ownership and a lawful contact channel are verified.
+
 See `docs/COUNTY_RECORDS.md` for official Harris County tax, foreclosure, deed and absentee-owner research sources and the first two parcel-matched tax-sale signals. County records are discovery evidence, not offer prices or verified deal economics.
